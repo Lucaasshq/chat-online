@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cliente WebSocket</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 20px auto; }
+        #mensagens { border: 1px solid #ccc; height: 200px; overflow-y: scroll; padding: 10px; margin-bottom: 10px; background: #f9f9f9; }
+        input { width: 75%; padding: 8px; }
+        button { padding: 8px 12px; }
+    </style>
+</head>
+<body>
+
+    <h2>Cliente WebSocket</h2>
+    <div id="mensagens"></div>
+    
+    <input type="text" id="campoTexto" placeholder="Digite uma mensagem..." onkeypress="verificarEnter(event)">
+    <button onclick="enviar()">Enviar</button>
+
+    <script>
+        // 1. Conecta na mesma porta configurada no seu script Python (8080)
+        const ws = new WebSocket("ws://127.0.0.1:8080");
+        const painelMensagens = document.getElementById("mensagens");
+
+        // Evento disparado quando o Handshake dá certo
+        ws.onopen = () => {
+            painelMensagens.innerHTML += "<p style='color:green;'><b>[Conectado ao servidor]</b></p>";
+        };
+
+        // Evento disparado sempre que o servidor Python envia um frame de volta
+        ws.onmessage = (event) => {
+            painelMensagens.innerHTML += `<p style='color:blue;'><b></b> ${event.data}</p>`;
+            painelMensagens.scrollTop = painelMensagens.scrollHeight; // Auto-scroll
+        };
+
+        // Evento disparado se o servidor cair ou fechar a conexão
+        ws.onclose = () => {
+            painelMensagens.innerHTML += "<p style='color:red;'><b>[Desconectado]</b></p>";
+        };
+
+        function enviar() {
+            const input = document.getElementById("campoTexto");
+            if (input.value.trim() !== "") {
+                // 2. Envia o texto puro. O navegador cria o Frame e mascara os bits automaticamente!
+                ws.send(input.value);
+                painelMensagens.innerHTML += `<p><b>Você:</b> ${input.value}</p>`;
+                input.value = "";
+            }
+        }
+
+        function verificarEnter(event) {
+            if (event.key === "Enter") enviar();
+        }
+    </script>
+</body>
+</html>
