@@ -1,1 +1,21 @@
-ÿþ
+asgiref==3.11.1
+Django==6.0.6
+django-filter==25.2
+djangorestframework==3.17.1
+djangorestframework_simplejwt==5.5.1
+drf-yasg==1.21.15
+inflection==0.5.1
+lxml==6.1.1
+Markdown==3.10.2
+packaging==26.2
+psycopg2-binary==2.9.12
+PyJWT==2.13.0
+pytz==2026.2
+PyYAML==6.0.3
+six==1.17.0
+spyne @ git+https://github.com/arskom/spyne.git@af96bf95feb7950617640671f8aba9654f31acd3
+sqlparse==0.5.5
+tzdata==2026.2
+uritemplate==4.2.0
+websocket-client==1.9.0
+websockets==16.0
