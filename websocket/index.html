@@ -20,6 +20,7 @@
     <button onclick="enviar()">Enviar</button>
 
 </body>
+
 <script>
     const painelMensagens = document.getElementById("mensagens");
 
@@ -52,17 +53,33 @@
         console.error("Erro WebSocket:", erro);
     };
 
+    function escaparHTML(string) {
+        return string.replace(/[&<>"']/g, function(match) {
+            const replace = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            };
+            return replace[match];
+        });
+}   
+
     function enviar() {
         const input = document.getElementById("campoTexto");
-
-        if (input.value.trim() === "") {
+        
+        const textoBruto = input.value;
+        if (textoBruto.trim() === "") {
             return;
         }
 
-        ws.send(input.value);
+        ws.send(textoBruto);
+
+        const mensagemSegura = escaparHTML(textoBruto);
 
         painelMensagens.innerHTML +=
-            `<p><b>Você:</b> ${input.value}</p>`;
+            `<p><b>Você:</b> ${mensagemSegura}</p>`;
 
         painelMensagens.scrollTop = painelMensagens.scrollHeight;
 
