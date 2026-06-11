@@ -61,7 +61,7 @@ async def gerenciar_conexao(websocket):
                 await asyncio.gather(*(c.send(alerta_saida) for c in clientes_conectados),return_exceptions=True)
 
 async def main():
-    async with websockets.serve(gerenciar_conexao,"127.0.0.1",8080):
+    async with websockets.serve(gerenciar_conexao,"0.0.0.0",8080):
         print("Servidor rodando na porta 8080...")
         await asyncio.Future()
 
